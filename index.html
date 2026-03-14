@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WEB NOKOS MURAH</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cyan: #00ffe7;
+    --cyan2: #00bfff;
+    --gold: #ffd700;
+    --red: #ff3c5f;
+    --bg: #04070f;
+    --card: #080d1a;
+    --border: rgba(0,255,231,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    background: var(--bg);
+    font-family: 'Rajdhani', sans-serif;
+    color: #e0f0ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* ANIMATED BG */
+  .bg-grid {
+    position: fixed; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(0,255,231,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,231,0.04) 1px, transparent 1px);
+    background-size: 36px 36px;
+    animation: gridDrift 20s linear infinite;
+  }
+  @keyframes gridDrift { from{background-position:0 0} to{background-position:36px 36px} }
+
+  .bg-glow {
+    position: fixed; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 20% 20%, rgba(0,191,255,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 60% at 80% 80%, rgba(0,255,231,0.05) 0%, transparent 70%);
+  }
+
+  /* PARTICLES */
+  .particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+  .p {
+    position: absolute;
+    width: 2px; height: 2px;
+    background: var(--cyan);
+    border-radius: 50%;
+    animation: floatUp linear infinite;
+    opacity: 0;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) scale(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 0.5; }
+    100% { transform: translateY(-20px) scale(1); opacity: 0; }
+  }
+
+  /* MAIN CARD */
+  .card {
+    position: relative; z-index: 10;
+    width: 94%; max-width: 420px;
+    background: linear-gradient(145deg, #0a1020, #060a14);
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    box-shadow:
+      0 0 0 1px rgba(0,255,231,0.08),
+      0 40px 80px rgba(0,0,0,0.9),
+      0 0 60px rgba(0,191,255,0.06),
+      inset 0 1px 0 rgba(255,255,255,0.04);
+    padding: 2px;
+    animation: cardIn 0.6s cubic-bezier(0.16,1,0.3,1);
+  }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(30px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* TOP ACCENT LINE */
+  .card::before {
+    content: '';
+    position: absolute; top: 0; left: 20%; right: 20%;
+    height: 2px; border-radius: 2px;
+    background: linear-gradient(90deg, transparent, var(--cyan), var(--cyan2), transparent);
+    box-shadow: 0 0 20px var(--cyan);
+  }
+
+  .card-inner {
+    padding: 28px 24px 24px;
+    border-radius: 19px;
+  }
+
+  /* HEADER */
+  .header { text-align: center; margin-bottom: 28px; }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 14px; border-radius: 999px;
+    background: rgba(0,255,231,0.08);
+    border: 1px solid rgba(0,255,231,0.2);
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--cyan); margin-bottom: 14px;
+  }
+  .badge::before { content: '●'; font-size: 8px; animation: blink 1.2s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+  .title {
+    font-family: 'Orbitron', monospace;
+    font-size: 22px; font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: 2px;
+    background: linear-gradient(135deg, #ffffff 0%, var(--cyan) 50%, var(--cyan2) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 6px;
+  }
+
+  .subtitle {
+    font-size: 12px;
+    color: rgba(180,220,255,0.5);
+    letter-spacing: 0.5px;
+  }
+
+  /* PROGRESS */
+  .progress-wrap {
+    margin-bottom: 22px;
+  }
+  .progress-label {
+    display: flex; justify-content: space-between;
+    font-size: 10px; color: rgba(180,220,255,0.4);
+    letter-spacing: 1px; text-transform: uppercase;
+    margin-bottom: 7px;
+  }
+  .progress-track {
+    height: 4px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 4px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, var(--cyan2), var(--cyan));
+    border-radius: 4px;
+    box-shadow: 0 0 10px var(--cyan);
+    transition: width 0.6s cubic-bezier(0.16,1,0.3,1);
+  }
+
+  /* TASKS */
+  .tasks { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+
+  .task {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: all 0.3s;
+    animation: taskIn 0.5s ease both;
+  }
+
+  .task:nth-child(1) { animation-delay: 0.1s; }
+  .task:nth-child(2) { animation-delay: 0.2s; }
+  .task:nth-child(3) { animation-delay: 0.3s; }
+  .task:nth-child(4) { animation-delay: 0.4s; }
+
+  @keyframes taskIn {
+    from { opacity: 0; transform: translateX(-12px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .task.completed {
+    background: rgba(0,255,180,0.04);
+    border-color: rgba(0,255,180,0.15);
+  }
+
+  .task-left { display: flex; align-items: center; gap: 12px; }
+
+  .task-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.06);
+    flex-shrink: 0; transition: all 0.3s;
+  }
+  .task.completed .task-icon {
+    background: rgba(0,255,180,0.1);
+    border-color: rgba(0,255,180,0.25);
+    box-shadow: 0 0 12px rgba(0,255,180,0.2);
+  }
+
+  .task-name {
+    font-size: 13px; font-weight: 600;
+    color: rgba(220,240,255,0.85);
+    letter-spacing: 0.3px;
+  }
+  .task-sub {
+    font-size: 10px; color: rgba(180,220,255,0.35);
+    letter-spacing: 0.5px; margin-top: 1px;
+  }
+
+  .task-btn {
+    padding: 7px 16px; border-radius: 8px;
+    border: none; cursor: pointer;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase;
+    background: linear-gradient(135deg, rgba(0,191,255,0.2), rgba(0,255,231,0.15));
+    color: var(--cyan);
+    border: 1px solid rgba(0,255,231,0.3);
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .task-btn:hover {
+    background: linear-gradient(135deg, rgba(0,191,255,0.35), rgba(0,255,231,0.25));
+    box-shadow: 0 0 20px rgba(0,255,231,0.25);
+    transform: translateY(-1px);
+  }
+  .task-btn:active { transform: translateY(0); }
+
+  .task-btn.done {
+    background: rgba(0,255,130,0.08);
+    color: #00ff9d;
+    border-color: rgba(0,255,130,0.25);
+    cursor: default;
+    pointer-events: none;
+  }
+
+  /* DOWNLOAD BUTTON */
+  .dl-wrap { position: relative; }
+
+  .dl-btn {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%; padding: 16px;
+    border-radius: 14px;
+    text-decoration: none;
+    font-family: 'Orbitron', monospace;
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    background: rgba(255,255,255,0.04);
+    color: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.06);
+    pointer-events: none;
+    transition: all 0.5s cubic-bezier(0.16,1,0.3,1);
+    position: relative; overflow: hidden;
+  }
+
+  .dl-btn.active {
+    background: linear-gradient(135deg, #003d2a, #002030);
+    color: var(--cyan);
+    border-color: rgba(0,255,231,0.4);
+    pointer-events: auto;
+    box-shadow:
+      0 0 30px rgba(0,255,231,0.2),
+      0 0 60px rgba(0,255,231,0.1),
+      inset 0 1px 0 rgba(0,255,231,0.15);
+    animation: unlockPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes unlockPulse {
+    0%,100% { box-shadow: 0 0 20px rgba(0,255,231,0.2), 0 0 40px rgba(0,255,231,0.08); }
+    50% { box-shadow: 0 0 40px rgba(0,255,231,0.35), 0 0 80px rgba(0,255,231,0.15); }
+  }
+
+  .dl-btn.active::before {
+    content: '';
+    position: absolute; top: 0; left: -100%;
+    width: 60%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0,255,231,0.08), transparent);
+    animation: shimmer 2.5s infinite;
+  }
+  @keyframes shimmer { to { left: 200%; } }
+
+  .lock-icon { font-size: 16px; }
+
+  .dl-btn.active .lock-icon::before { content: '🔓'; }
+  .dl-btn:not(.active) .lock-icon::before { content: '🔒'; }
+
+  /* FOOTER */
+  .footer {
+    text-align: center; margin-top: 18px;
+    font-size: 10px; letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(180,220,255,0.2);
+  }
+
+  /* CONFETTI burst on unlock */
+  .confetti-piece {
+    position: fixed; width: 6px; height: 6px;
+    border-radius: 2px; z-index: 999;
+    pointer-events: none;
+    animation: confettiFall 1s ease forwards;
+  }
+  @keyframes confettiFall {
+    0% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+    100% { opacity: 0; transform: translateY(120px) rotate(720deg) scale(0.3); }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+<div class="particles" id="particles"></div>
+
+<div class="card">
+  <div class="card-inner">
+
+    <div class="header">
+      <div class="badge">OneDev Secure System</div>
+      <div class="title">WEB NOKOS<br>MURAH</div>
+      <div class="subtitle">Ikuti semua media kami untuk membuka akses</div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span>Progress</span>
+        <span id="progressCount">0 / 4</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div class="tasks">
+
+      <div class="task" id="task-tt">
+        <div class="task-left">
+          <div class="task-icon">🎵</div>
+          <div>
+            <div class="task-name">TikTok ONEDEV</div>
+            <div class="task-sub">@muezaalulupagela</div>
+          </div>
+        </div>
+        <button class="task-btn" onclick="done(this,'tt')">Follow</button>
+      </div>
+
+      <div class="task" id="task-ch">
+        <div class="task-left">
+          <div class="task-icon">📢</div>
+          <div>
+            <div class="task-name">WhatsApp Channel</div>
+            <div class="task-sub">Channel Utama</div>
+          </div>
+        </div>
+        <button class="task-btn" onclick="done(this,'ch')">Follow</button>
+      </div>
+
+      <div class="task" id="task-ch2">
+        <div class="task-left">
+          <div class="task-icon">📡</div>
+          <div>
+            <div class="task-name">Channel 2</div>
+            <div class="task-sub">Channel Kedua</div>
+          </div>
+        </div>
+        <button class="task-btn" onclick="done(this,'ch2')">Follow</button>
+      </div>
+
+      <div class="task" id="task-wa">
+        <div class="task-left">
+          <div class="task-icon">💬</div>
+          <div>
+            <div class="task-name">WhatsApp Group</div>
+            <div class="task-sub">Komunitas OneDev</div>
+          </div>
+        </div>
+        <button class="task-btn" onclick="done(this,'wa')">Join</button>
+      </div>
+
+    </div>
+
+    <div class="dl-wrap">
+      <a id="dl" class="dl-btn" href="https://beli-nokos.netlify.app/" target="_blank">
+        <span class="lock-icon"></span>
+        <span id="dlText">Selesaikan Semua Tugas</span>
+      </a>
+    </div>
+
+    <div class="footer">© OneDev · Secure Access System</div>
+
+  </div>
+</div>
+
+<script>
+  // PARTICLES
+  const pc = document.getElementById('particles');
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'p';
+    p.style.cssText = `
+      left: ${Math.random()*100}%;
+      width: ${Math.random() < 0.3 ? 3 : 2}px;
+      height: ${Math.random() < 0.3 ? 3 : 2}px;
+      animation-duration: ${6 + Math.random()*12}s;
+      animation-delay: ${Math.random()*10}s;
+      opacity: ${0.3 + Math.random()*0.5};
+    `;
+    pc.appendChild(p);
+  }
+
+  // STATE
+  const state = { tt:false, ch:false, ch2:false, wa:false };
+  const urls = {
+    tt: "https://www.tiktok.com/@muezaalulupagela?_r=1&_t=ZS-94UNTNbAf6S",
+    ch: "https://whatsapp.com/channel/0029VbCOXJy5q08fMewUgC1D",
+    ch2: "https://whatsapp.com/channel/0029Vb6vso28vd1KTpFeum1R",
+    wa: "https://chat.whatsapp.com/FD9AwzUzR8B7qfzWns61x2?mode=gi_t"
+  };
+
+  function done(btn, key) {
+    if (state[key]) return;
+    state[key] = true;
+    window.open(urls[key], "_blank");
+
+    btn.textContent = '✓ Done';
+    btn.classList.add('done');
+
+    const task = document.getElementById('task-' + key);
+    task.classList.add('completed');
+
+    // Update progress
+    const count = Object.values(state).filter(Boolean).length;
+    document.getElementById('progressCount').textContent = count + ' / 4';
+    document.getElementById('progressFill').style.width = (count / 4 * 100) + '%';
+
+    // All done
+    if (count === 4) {
+      const dl = document.getElementById('dl');
+      dl.classList.add('active');
+      document.getElementById('dlText').textContent = 'BUKA WEB NOKOS';
+      spawnConfetti();
+    }
+  }
+
+  function spawnConfetti() {
+    const colors = ['#00ffe7','#00bfff','#ffd700','#ff3c5f','#00ff9d','#ffffff'];
+    for (let i = 0; i < 40; i++) {
+      setTimeout(() => {
+        const c = document.createElement('div');
+        c.className = 'confetti-piece';
+        c.style.cssText = `
+          left: ${30 + Math.random()*40}%;
+          top: 60%;
+          background: ${colors[Math.floor(Math.random()*colors.length)]};
+          transform: translateX(${(Math.random()-0.5)*200}px);
+        `;
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 1000);
+      }, i * 30);
+    }
+  }
+</script>
+</body>
+</html>
